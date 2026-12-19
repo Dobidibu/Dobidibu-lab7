@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TravelGo — сервис планирования путешествий и подбора туристических предложений.">
+  <meta name="theme-color" content="#f4f8ff">
+  <title>TravelGo — путешествия начинаются здесь</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="site-frame" id="siteFrame">
+    <header class="site-header container" id="top">
+      <a class="brand" href="#top" aria-label="TravelGo — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img">
+            <path d="M5 22.2 34.7 6.6c1.1-.6 2.3.6 1.6 1.7L20.7 37c-.6 1.1-2.2.8-2.5-.4l-2.3-9.1-9.1-2.8c-1.2-.4-1.4-1.9-.3-2.5Z" fill="currentColor"/>
+            <path d="m15.9 27.5 8.3-8.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__name">Travel<span>Go</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Основная навигация">
+        <a href="#destinations">Направления</a>
+        <a href="#packages">Туры</a>
+        <a href="#map">Карта</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="view-switch" role="group" aria-label="Режим отображения страницы">
+          <button class="view-switch__button is-active" type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+          <button class="view-switch__button" type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+        </div>
+        <button class="header-login" type="button" aria-label="Войти">Войти</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primaryNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container" aria-labelledby="heroTitle">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Открывайте мир вместе с нами</p>
+          <h1 id="heroTitle">Путешествия начинаются <span>здесь</span></h1>
+          <p class="hero__description">Бронируйте отели, авиабилеты и туры в лучшие места планеты. Продуманные маршруты, понятные цены и вдохновение для новых открытий.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#search">Найти путешествие <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero__note">
+            <div class="avatar-stack" aria-hidden="true"><span>А</span><span>М</span><span>И</span></div>
+            <p><strong>12 000+</strong> путешественников уже с нами</p>
+          </div>
+        </div>
+        <div class="hero__visual image-frame" data-fallback="Добавь фотографию\nhero-coast.jpg">
+          <img class="local-photo" src="images/hero-coast.jpg" alt="Путешественница любуется морским побережьем" fetchpriority="high">
+          <div class="hero__photo-caption">
+            <span class="caption-kicker">Место недели</span>
+            <strong>Амальфитанское побережье</strong>
+            <span>Италия · от 7 дней</span>
+          </div>
+          <div class="floating-note"><span class="floating-note__icon">✦</span><span><strong>Время открытий</strong><small>Начни с нового маршрута</small></span></div>
+        </div>
+      </section>
+
+      <section class="search-section container" id="search" aria-labelledby="searchTitle">
+        <div class="search-panel">
+          <div class="search-panel__top">
+            <div>
+              <p class="section-kicker">Планируйте легко</p>
+              <h2 id="searchTitle">Куда отправимся?</h2>
+            </div>
+            <div class="service-tabs" role="group" aria-label="Тип путешествия">
+              <button class="service-tab is-selected" type="button" data-service="Авиабилеты" aria-pressed="true"><span aria-hidden="true">✈</span> Авиабилеты</button>
+              <button class="service-tab" type="button" data-service="Отели" aria-pressed="false"><span aria-hidden="true">▦</span> Отели</button>
+              <button class="service-tab" type="button" data-service="Туры" aria-pressed="false"><span aria-hidden="true">⌁</span> Туры</button>
+            </div>
+          </div>
+
+          <form class="search-form" id="searchForm">
+            <label class="field">
+              <span class="field__label">Откуда</span>
+              <span class="field__control"><span class="field__icon" aria-hidden="true">⌖</span><input type="text" name="from" placeholder="Город вылета" autocomplete="off"></span>
+            </label>
+            <label class="field">
+              <span class="field__label">Куда</span>
+              <span class="field__control"><span class="field__icon" aria-hidden="true">◎</span><input id="destinationInput" type="text" name="destination" placeholder="Город или страна" autocomplete="off"></span>
+            </label>
+            <label class="field field--date">
+              <span class="field__label">Дата поездки</span>
+              <span class="field__control"><span class="field__icon" aria-hidden="true">▦</span><input type="date" name="date" aria-label="Дата поездки"></span>
+            </label>
+            <label class="field field--guests">
+              <span class="field__label">Путешественники</span>
+              <span class="field__control"><span class="field__icon" aria-hidden="true">♙</span><select name="travelers" aria-label="Количество путешественников"><option value="1">1 путешественник</option><option value="2" selected>2 путешественника</option><option value="3">3 путешественника</option><option value="4">4 путешественника</option><option value="5">5 и более</option></select></span>
+            </label>
+            <button class="button button--search" type="submit">Найти <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="search-message" id="searchMessage" role="status" aria-live="polite">Выберите направление — и мы подскажем идеи для поездки.</p>
+        </div>
+      </section>
+
+      <section class="section container" id="destinations" aria-labelledby="destinationsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Вдохновение для маршрута</p>
+            <h2 id="destinationsTitle">Популярные направления</h2>
+            <p class="section-description">Места, в которые хочется возвращаться.</p>
+          </div>
+          <button class="text-link text-link--button" id="showAll" type="button">Смотреть все <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="destinations-grid" id="destinationsGrid">
+          <article class="destination-card" data-search="италия рим флоренция венеция амальфи">
+            <div class="destination-card__image image-frame" data-fallback="Добавь фото\nitaly.jpg">
+              <img class="local-photo" src="images/italy.jpg" alt="Побережье и цветные дома Италии" loading="lazy">
+              <span class="destination-badge">Архитектура</span>
+              <span class="image-count"></span>
+            </div>
+            <div class="destination-card__body">
+              <div class="destination-card__title"><h3>Италия</h3><span class="rating">★ 4.9</span></div>
+              <p>Рим, Флоренция, Венеция</p>
+              <div class="destination-card__bottom"><strong>от 45 000 ₽</strong><button class="round-arrow" type="button" data-choose-destination="Италия" aria-label="Выбрать Италию">↗</button></div>
+            </div>
+          </article>
+
+          <article class="destination-card" data-search="греция санторини афины крит миконос">
+            <div class="destination-card__image image-frame" data-fallback="Добавь фото\ngreece.jpg">
+              <img class="local-photo" src="images/greece.jpg" alt="Белые дома с синими куполами на Санторини" loading="lazy">
+              <span class="destination-badge destination-badge--light">Красота природы</span>
+              <span class="image-count"></span>
+            </div>
+            <div class="destination-card__body">
+              <div class="destination-card__title"><h3>Греция</h3><span class="rating">★ 4.7</span></div>
+              <p>Санторини, Афины</p>
+              <div class="destination-card__bottom"><strong>от 38 000 ₽</strong><button class="round-arrow" type="button" data-choose-destination="Греция" aria-label="Выбрать Грецию">↗</button></div>
+            </div>
+          </article>
+
+          <article class="destination-card" data-search="таиланд пхукет бангкок краби">
+            <div class="destination-card__image image-frame" data-fallback="Добавь фото\nthailand.jpg">
+              <img class="local-photo" src="images/thailand.jpg" alt="Тропический пляж Таиланда с пальмами" loading="lazy">
+              <span class="destination-badge destination-badge--light">Тропический отдых</span>
+              <span class="image-count"></span>
+            </div>
+            <div class="destination-card__body">
+              <div class="destination-card__title"><h3>Таиланд</h3><span class="rating">★ 4.8</span></div>
+              <p>Пхукет, Бангкок</p>
+              <div class="destination-card__bottom"><strong>от 52 000 ₽</strong><button class="round-arrow" type="button" data-choose-destination="Таиланд" aria-label="Выбрать Таиланд">↗</button></div>
+            </div>
+          </article>
+
+          <article class="destination-card" data-search="турция стамбул анталия каппадокия">
+            <div class="destination-card__image image-frame" data-fallback="Добавь фото\nturkey.jpg">
+              <img class="local-photo" src="images/turkey.jpg" alt="Храм Аполлона в Турции" loading="lazy">
+              <span class="destination-badge">Культура</span>
+              <span class="image-count"></span>
+            </div>
+            <div class="destination-card__body">
+              <div class="destination-card__title"><h3>Турция</h3><span class="rating">★ 4.7</span></div>
+              <p>Стамбул, Анталия</p>
+              <div class="destination-card__bottom"><strong>от 33 000 ₽</strong><button class="round-arrow" type="button" data-choose-destination="Турция" aria-label="Выбрать Турцию">↗</button></div>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" id="emptyState" hidden>Ищете что-то особенное? Войдите в аккаунт — там вас ждёт ещё больше направлений для вдохновения.</p>
+      </section>
+
+
+
+
+      <section class="promo container" aria-labelledby="promoTitle">
+        <div class="promo__visual image-frame" data-fallback="Добавь фото\npromo-coast.jpg">
+          <img class="local-photo" src="images/promo-coast.jpg" alt="Живописный морской берег" loading="lazy">
+        </div>
+        <div class="promo__content">
+          <p class="section-kicker">Особенный повод уехать</p>
+          <h2 id="promoTitle">Мечтай. Планируй. Путешествуй.</h2>
+          <p>Подберите поездку заранее и откройте для себя новые места. На некоторые готовые предложения действует скидка до 15%.</p>
+          <a class="button button--primary" href="#packages">Посмотреть предложения <span aria-hidden="true">→</span></a>
+        </div>
+        <span class="promo__spark" aria-hidden="true">✳</span>
+      </section>
+
+      <section class="section section--soft" id="packages" aria-labelledby="packagesTitle">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Продумано до мелочей</p>
+              <h2 id="packagesTitle">Туристические пакеты</h2>
+              <p class="section-description">Готовые идеи путешествий — выбирайте то, что ближе именно вам.</p>
+            </div>
+          </div>
+          <div class="packages-grid">
+            <article class="package-card">
+              <div class="package-card__top package-card__top--blue"><span class="package-icon" aria-hidden="true">⌁</span><span class="package-label">Городской отдых</span></div>
+              <div class="package-card__body"><p class="package-location">Италия · Рим и Флоренция</p><h3>Итальянские каникулы</h3><p class="package-description">Архитектура, уютные улочки и гастрономические открытия.</p><div class="package-meta"><span>◷ 7 дней</span><span>✦ Завтраки включены</span></div><div class="package-card__bottom"><strong>от 68 900 ₽</strong><button class="button button--outline" type="button" data-choose-destination="Италия">Подробнее</button></div></div>
+            </article>
+            <article class="package-card">
+              <div class="package-card__top package-card__top--green"><span class="package-icon" aria-hidden="true">☼</span><span class="package-label">Море и отдых</span></div>
+              <div class="package-card__body"><p class="package-location">Греция · Санторини</p><h3>Островное настроение</h3><p class="package-description">Белоснежные города, морские виды и неспешные вечера.</p><div class="package-meta"><span>◷ 8 дней</span><span>✦ Отель у моря</span></div><div class="package-card__bottom"><strong>от 74 500 ₽</strong><button class="button button--outline" type="button" data-choose-destination="Греция">Подробнее</button></div></div>
+            </article>
+            <article class="package-card">
+              <div class="package-card__top package-card__top--sand"><span class="package-icon" aria-hidden="true">✺</span><span class="package-label">Экзотика</span></div>
+              <div class="package-card__body"><p class="package-location">Таиланд · Пхукет</p><h3>Тропический побег</h3><p class="package-description">Тёплое море, островные прогулки и яркие впечатления.</p><div class="package-meta"><span>◷ 10 дней</span><span>✦ Трансфер включён</span></div><div class="package-card__bottom"><strong>от 92 000 ₽</strong><button class="button button--outline" type="button" data-choose-destination="Таиланд">Подробнее</button></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section container" id="map" aria-labelledby="mapTitle">
+        <div class="section-heading section-heading--map">
+          <div>
+            <p class="section-kicker">Ваш следующий маршрут</p>
+            <h2 id="mapTitle">Мир ближе, чем кажется</h2>
+            <p class="section-description">Собирайте идеи для новых маршрутов и выбирайте место для следующей поездки.</p>
+          </div>
+        </div>
+        <div class="map-card">
+          <div class="map-card__info">
+            <span class="map-card__tag">TRAVEL INSPIRATION</span>
+            <h3>Куда отправимся дальше?</h3>
+            <p>Пусть следующая поездка начнётся с вдохновения. Выбирайте направление и планируйте новые впечатления.</p>
+            <div class="map-destinations" aria-label="Популярные направления">
+              <span>Войдите в аккаунт чтобы увидеть карту путешествий</span>
+            </div>
+          </div>
+          <div class="map-visual image-frame" data-fallback="Добавь фотографию\ntravel-map.jpg">
+            <img class="local-photo" src="images/travel-map.jpg" alt="Путешествия и планирование маршрута: карта, компас и дорожные принадлежности" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="reviews" aria-labelledby="reviewsTitle">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Истории путешественников</p>
+              <h2 id="reviewsTitle">Что говорят наши гости</h2>
+              <p class="section-description">Самые приятные впечатления — те, которыми делятся.</p>
+            </div>
+          </div>
+          <div class="reviews-grid">
+            <article class="review-card"><div class="review-card__top"><div class="review-avatar review-avatar--one">АК</div><div><h3>Анна К.</h3><p>Путешествие в Италию</p></div><span class="review-stars">★★★★★</span></div><blockquote>«Всё было очень понятно: от выбора маршрута до деталей поездки. Рим оказался ещё красивее, чем на фотографиях!»</blockquote><span class="review-date">Сентябрь 2026</span></article>
+            <article class="review-card"><div class="review-card__top"><div class="review-avatar review-avatar--two">МВ</div><div><h3>Максим В.</h3><p>Отдых в Греции</p></div><span class="review-stars">★★★★★</span></div><blockquote>«Понравилось, что предложения собраны в одном месте. Быстро выбрали отель и даты, а поездка прошла без лишних хлопот».</blockquote><span class="review-date">Август 2026</span></article>
+            <article class="review-card"><div class="review-card__top"><div class="review-avatar review-avatar--three">ЕЛ</div><div><h3>Екатерина Л.</h3><p>Отдых в Таиланде</p></div><span class="review-stars">★★★★★</span></div><blockquote>«Давно мечтала о тропическом отпуске. Благодаря TravelGo нашла отличный вариант и наконец увидела тот самый бирюзовый океан».</blockquote><span class="review-date">Июль 2026</span></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__main">
+        <a class="brand brand--footer" href="#top"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 22.2 34.7 6.6c1.1-.6 2.3.6 1.6 1.7L20.7 37c-.6 1.1-2.2.8-2.5-.4l-2.3-9.1-9.1-2.8c-1.2-.4-1.4-1.9-.3-2.5Z" fill="currentColor"/><path d="m15.9 27.5 8.3-8.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span class="brand__name">Travel<span>Go</span></span></a>
+        <p>Путешествия, которые становятся историями.</p>
+        <nav class="footer-nav" aria-label="Навигация в подвале"><a href="#destinations">Направления</a><a href="#packages">Туры</a><a href="#map">Карта</a><a href="#reviews">Отзывы</a></nav>
+      </div>
+      <div class="container site-footer__bottom"><span>2026 TravelGo</span><a href="#top">Наверх ↑</a><span>Учебный проект</span></div>
+    </footer>
+  </div>
+</body>
+</html>
